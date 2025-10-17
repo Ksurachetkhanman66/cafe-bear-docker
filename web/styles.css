@@ -1,0 +1,56 @@
+:root {
+  --bear-brown: #7a4e2d;
+  --bear-brown-2: #9c6c43;
+  --warm-1: #f6e7d8;
+  --warm-2: #fbe9e7;
+  --ink: #2d2a26;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+  color: var(--ink); background: linear-gradient(180deg, var(--warm-1), #fff);
+}
+.header {
+  max-width: 1040px; margin: 0 auto; padding: 24px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.logo {
+  width: 48px; height: 48px; border-radius: 12px; background: var(--bear-brown);
+  display: grid; place-items: center; color: #fff; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+.h1 { font-size: 28px; font-weight: 800; color: var(--bear-brown); }
+.card {
+  background: #fff; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.06);
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 16px; }
+.form { display: grid; gap: 12px; max-width: 420px; margin: 24px auto; padding: 24px; }
+.input, .btn {
+  border-radius: 14px; padding: 12px 14px; border: 1px solid #e7e3df; font-size: 16px;
+}
+.btn {
+  background: var(--bear-brown); color: #fff; border: none; cursor: pointer; font-weight: 700;
+  transition: transform .05s ease, box-shadow .2s ease, background .2s;
+}
+.btn:hover { background: var(--bear-brown-2); box-shadow: 0 8px 18px rgba(122,78,45,.25);}
+.btn:active { transform: translateY(1px); }
+
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+}
+.thumb { width: 100%; height: 150px; object-fit: cover; border-top-left-radius: 18px; border-top-right-radius: 18px; }
+.card-body { padding: 12px 14px; }
+.title { font-weight: 700; font-size: 16px; }
+.meta { color: #7b7670; font-size: 13px; margin-top: 4px; }
+.price { margin-top: 8px; font-weight: 800; color: var(--bear-brown); }
+.row { display: flex; gap: 8px; align-items: center; }
+
+.badge {
+  background: var(--warm-2); color: var(--bear-brown); padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px;
+}
+
+.cart {
+  position: sticky; top: 12px; padding: 12px; border: 1px dashed #e7e3df; border-radius: 16px; background: #fff7f3;
+}
+.cart h3 { margin: 0 0 8px 0; }
+.cart-item { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; }
+.cart-total { display: flex; justify-content: space-between; font-weight: 800; margin-top: 8px; }

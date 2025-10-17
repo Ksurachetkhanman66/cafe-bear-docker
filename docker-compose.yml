@@ -1,0 +1,50 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: cafe_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: Asia/Bangkok
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks: [cafe_net]
+
+  api:
+    build: ./api
+    container_name: cafe_api
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE}
+      DB_USER: ${MYSQL_USER}
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: Asia/Bangkok
+    depends_on: [mysql]
+    ports:
+      - "5000:5000"
+    networks: [cafe_net]
+
+  web:
+    build: ./web
+    container_name: cafe_web
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "3000:80"
+    networks: [cafe_net]
+
+volumes:
+  mysql_data:
+
+networks:
+  cafe_net:
+    driver: bridge

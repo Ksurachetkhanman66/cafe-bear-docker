@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cafe Bear • Menu</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">🐻</div>
+    <div class="h1">Cafe Bear Menu</div>
+    <div style="margin-left:auto;" class="badge" id="user-badge">-</div>
+  </header>
+
+  <main class="wrap" style="display:grid; grid-template-columns: 1fr 320px; gap:16px;">
+    <section>
+      <div id="grid" class="grid"></div>
+    </section>
+    <aside>
+      <div class="cart">
+        <h3>ตะกร้าของฉัน</h3>
+        <div id="cart-list"></div>
+        <div class="cart-total">
+          <span>รวม</span>
+          <span id="cart-total">฿0</span>
+        </div>
+        <div style="margin-top:10px;">
+          <input id="note" class="input" placeholder="หมายเหตุ (ไม่บังคับ)" />
+        </div>
+        <button id="btn-order" class="btn" style="width:100%; margin-top:10px;">สั่งซื้อ</button>
+        <button id="btn-logout" class="btn" style="width:100%; margin-top:10px; background:#444;">ออกจากระบบ</button>
+        <p id="order-msg" style="margin:6px 0 0; color:#0a6;"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
